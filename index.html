@@ -540,7 +540,7 @@ footer {
 
 
 .brand {display:inline-flex;align-items:center;gap:10px}
-.brand-logo {width:38px;height:38px;object-fit:contain;border-radius:10px;flex-shrink:0;vertical-align:middle}
+.brand-logo {width:38px;height:38px;object-fit:contain;border-radius:0;flex-shrink:0;vertical-align:middle;background:transparent;box-shadow:none;padding:0}
 .hero-logo {display:block;width:clamp(104px,13vw,152px);height:auto;aspect-ratio:1;margin:0 auto 26px;border-radius:24%;object-fit:contain;box-shadow:0 15px 60px #9a65f32e;animation:brandFloat 5s ease-in-out infinite}
 @keyframes brandFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 footer .brand-logo {width:42px;height:42px}
@@ -566,7 +566,7 @@ footer .brand-logo {width:42px;height:42px}
 .stage-caption {position:absolute;top:50%;left:8%;right:8%;transform:translateY(-60%);text-align:center;pointer-events:none;color:#d3bfff88;font-size:clamp(17px,3vw,27px);letter-spacing:-.035em}
 @media(max-width:480px){.lyric-bar{grid-template-columns:34px minmax(0,1fr);gap:6px;padding:0 8px 0 2px;min-height:40px}.mascot-preview{width:34px;height:40px}.mascot-preview img,.mascot-preview canvas{width:34px;height:34px}.lyric-bar .time{grid-column:2;font-size:9px;margin-top:-9px;padding-bottom:4px}.lyric-bar .words{font-size:13px}.stage{padding-bottom:28px}}
 </style>
-<link rel="icon" type="image/png" href="Logo.png">
+<link rel="icon" type="image/svg+xml" href="assets/brand-v17.svg">
 <link rel="apple-touch-icon" href="Logo.png">
 <link rel="canonical" href="https://favnekoo-rgb.github.io/favlyric-website/">
 <meta property="og:type" content="website">
@@ -592,7 +592,7 @@ footer .brand-logo {width:42px;height:42px}
 <div class="container">
 
 <nav>
-    <a href="#" class="brand"><img class="brand-logo" src="Logo.png" alt="" width="38" height="38"><span>FavLyric.</span></a>
+    <a href="#" class="brand"><img class="brand-logo" src="assets/brand-v17.svg" alt="" width="38" height="38"><span>FavLyric.</span></a>
     <div class="nav-links">
         <a href="#experience">Experience</a>
         <a href="#features">Features</a>
@@ -604,7 +604,7 @@ footer .brand-logo {width:42px;height:42px}
 
 <header class="hero">
     <div class="hero-motion" id="heroMotion">
-        <img class="hero-logo" src="Logo.png" alt="FavLyric logo" width="184" height="184" decoding="async">
+        <img class="hero-logo" src="assets/brand-v17.svg" alt="FavLyric logo" width="184" height="184" decoding="async">
         <canvas id="heroCanvas" width="384" height="384" aria-label="Animated FavLyric logo" role="img" hidden></canvas>
     </div>
     <div class="eyebrow">Reimagine your music</div>
@@ -639,7 +639,7 @@ footer .brand-logo {width:42px;height:42px}
 
             <div class="lyric-bar" id="lyricBar">
                 <div class="mascot-preview" id="mascotPreview" role="img" aria-label="FavLyric mascot">
-                    <img src="Logo.png" alt="" width="46" height="46">
+                    <img src="assets/brand-v17.svg" alt="" width="46" height="46">
                     <canvas id="mascotCanvas" width="138" height="138" aria-hidden="true" hidden></canvas>
                 </div>
 
@@ -905,7 +905,7 @@ footer .brand-logo {width:42px;height:42px}
 
 <footer>
 
-    <a href="#" class="brand"><img class="brand-logo" src="Logo.png" alt="" width="38" height="38"><span>FavLyric.</span></a>
+    <a href="#" class="brand"><img class="brand-logo" src="assets/brand-v17.svg" alt="" width="38" height="38"><span>FavLyric.</span></a>
 
     <p>Beyond the lyrics.</p>
     <p><a href="#support">Support &amp; Feedback &rarr;</a></p>

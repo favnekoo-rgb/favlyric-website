@@ -523,7 +523,31 @@ footer {
 .support-note { font-size:12px; }
 @media(max-width:760px) { .support-grid { grid-template-columns:1fr; } }
 
+
+.brand {display:inline-flex;align-items:center;gap:10px}
+.brand-logo {width:38px;height:38px;object-fit:contain;border-radius:10px;flex-shrink:0;vertical-align:middle}
+.hero-logo {display:block;width:clamp(104px,13vw,152px);height:auto;aspect-ratio:1;margin:0 auto 26px;border-radius:24%;object-fit:contain;box-shadow:0 15px 60px #9a65f32e;animation:brandFloat 5s ease-in-out infinite}
+@keyframes brandFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+footer .brand-logo {width:42px;height:42px}
+@media(max-width:760px){nav .brand{font-size:19px;gap:6px}nav .brand-logo{width:30px;height:30px}nav .nav-links{gap:10px}}
+@media(max-width:360px){nav{padding:10px;flex-wrap:wrap;gap:8px}.nav-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
+
 </style>
+<link rel="icon" type="image/png" href="Logo.png">
+<link rel="apple-touch-icon" href="Logo.png">
+<link rel="canonical" href="https://favnekoo-rgb.github.io/favlyric-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FavLyric">
+<meta property="og:title" content="FavLyric — Beyond the lyrics.">
+<meta property="og:description" content="A native lyrics experience for your Mac. Explore the interactive demo.">
+<meta property="og:url" content="https://favnekoo-rgb.github.io/favlyric-website/">
+<meta property="og:image" content="https://favnekoo-rgb.github.io/favlyric-website/Logo.png">
+<meta property="og:image:alt" content="Official FavLyric logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FavLyric — Beyond the lyrics.">
+<meta name="twitter:description" content="A native lyrics experience for your Mac.">
+<meta name="twitter:image" content="https://favnekoo-rgb.github.io/favlyric-website/Logo.png">
 </head>
 
 <body>
@@ -536,7 +560,7 @@ footer {
 <div class="container">
 
 <nav>
-    <a href="#" class="brand">FavLyric.</a>
+    <a href="#" class="brand"><img class="brand-logo" src="Logo.png" alt="" width="38" height="38"><span>FavLyric.</span></a>
     <div class="nav-links">
         <a href="#experience">Experience</a>
         <a href="#features">Features</a>
@@ -547,6 +571,7 @@ footer {
 <main>
 
 <header class="hero">
+    <img class="hero-logo" src="Logo.png" alt="FavLyric logo" width="152" height="152" decoding="async">
     <div class="eyebrow">Reimagine your music</div>
 
     <h1>Beyond the<br>lyrics.</h1>
@@ -846,7 +871,7 @@ footer {
 
 <footer>
 
-    <a href="#" class="brand">FavLyric.</a>
+    <a href="#" class="brand"><img class="brand-logo" src="Logo.png" alt="" width="38" height="38"><span>FavLyric.</span></a>
 
     <p>Beyond the lyrics.</p>
     <p><a href="#support">Support &amp; Feedback &rarr;</a></p>

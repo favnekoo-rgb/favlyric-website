@@ -565,6 +565,43 @@ footer .brand-logo {width:42px;height:42px}
 .stage {align-items:flex-end;padding-bottom:42px}
 .stage-caption {position:absolute;top:50%;left:8%;right:8%;transform:translateY(-60%);text-align:center;pointer-events:none;color:#d3bfff88;font-size:clamp(17px,3vw,27px);letter-spacing:-.035em}
 @media(max-width:480px){.lyric-bar{grid-template-columns:34px minmax(0,1fr);gap:6px;padding:0 8px 0 2px;min-height:40px}.mascot-preview{width:34px;height:40px}.mascot-preview img,.mascot-preview canvas{width:34px;height:34px}.lyric-bar .time{grid-column:2;font-size:9px;margin-top:-9px;padding-bottom:4px}.lyric-bar .words{font-size:13px}.stage{padding-bottom:28px}}
+
+/* Clean logo wrapper — remove second square box */
+header a:has(> img[src*="Logo"]),
+nav a:has(> img[src*="Logo"]),
+.site-header a:has(> img[src*="Logo"]),
+.brand:has(> img[src*="Logo"]),
+.brand-link:has(> img[src*="Logo"]),
+.brand-badge,
+.brand-mark,
+.brand-icon-wrap,
+.nav-brand-badge {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+
+header a:has(> img[src*="Logo"]) img,
+nav a:has(> img[src*="Logo"]) img,
+.site-header a:has(> img[src*="Logo"]) img,
+.brand:has(> img[src*="Logo"]) img,
+.brand-link:has(> img[src*="Logo"]) img,
+.brand-badge img,
+.brand-mark img,
+.brand-icon-wrap img,
+.nav-brand-badge img {
+    display: block !important;
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 18px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/brand-v17.svg">
 <link rel="apple-touch-icon" href="Logo.png">

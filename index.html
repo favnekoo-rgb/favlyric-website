@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d17">
+<meta name="description"
+content="FavLyric. Beyond the lyrics. Native macOS lyrics experience.">
+<title>FavLyric — Beyond the lyrics.</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #100d17;
+    --accent: #b49af5;
+    --lavender: #d3bfff;
+    --muted: #a69ab8;
+    --line: #ffffff12;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    color: #f8f5ff;
+    background: var(--bg);
+    font-family: -apple-system,
+        BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+button, input { font: inherit; }
+
+button, a, input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button { cursor: pointer; }
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    width: 45vw;
+    height: 45vw;
+    min-width: 250px;
+    min-height: 250px;
+    filter: blur(110px);
+    opacity: .14;
+    background: #9a65f3;
+    animation: drift 14s ease-in-out infinite alternate;
+}
+
+.orb.one { top: -12%; left: -8%; }
+.orb.two {
+    bottom: 0;
+    right: -10%;
+    background: #655bed;
+    animation-delay: -6s;
+}
+
+@keyframes drift {
+    to { transform: translate(12vw, 8vh) scale(1.15); }
+}
+
+nav {
+    position: sticky;
+    top: 16px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    margin: 16px 0;
+    background: #1c1727c9;
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+.brand {
+    color: var(--lavender);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.nav-links a:hover { color: white; }
+
+.hero {
+    text-align: center;
+    padding: 110px 0 75px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(48px, 9.5vw, 112px);
+    letter-spacing: -.075em;
+    line-height: 1.02;
+    margin: 24px 0;
+    background: linear-gradient(
+        135deg, #fff 25%, #b49af5 85%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -.055em;
+    margin: 14px 0 30px;
+}
+
+h3 {
+    letter-spacing: -.03em;
+    font-size: 24px;
+    margin: 12px 0 8px;
+}
+
+p { color: var(--muted); }
+
+.hero p {
+    max-width: 580px;
+    margin: 24px auto;
+    font-size: 18px;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--accent);
+    color: #1b1229;
+    border-radius: 15px;
+    padding: 15px 25px;
+    font-weight: 750;
+    transition: transform .2s;
+}
+
+.cta:hover { transform: translateY(-3px); }
+
+.meta {
+    font-size: 12px !important;
+    color: var(--muted);
+}
+
+section {
+    padding: 76px 0;
+    scroll-margin-top: 90px;
+}
+
+.glass {
+    background: linear-gradient(
+        140deg, #ffffff0a, #ffffff03
+    );
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.experience {
+    --demo: #b49af5;
+    padding: 14px;
+}
+
+.stage {
+    position: relative;
+    height: clamp(250px, 38vw, 390px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 15% 25%,
+            #7954a27a, transparent 55%),
+        radial-gradient(ellipse at 90% 80%,
+            #4b468a8c, transparent 60%),
+        #1c1729;
+}
+
+.stage-light {
+    position: absolute;
+    width: 50%;
+    height: 80%;
+    background: var(--demo);
+    filter: blur(100px);
+    border-radius: 50%;
+    opacity: .14;
+    animation: drift 9s infinite alternate;
+}
+
+.stage-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ffffff85;
+}
+
+.lyric-bar {
+    position: relative;
+    width: 85%;
+    max-width: 850px;
+    padding: 22px 14px;
+    border-radius: 22px;
+    background: rgba(20, 15, 29, .8);
+    backdrop-filter: blur(28px);
+    border: 1px solid #ffffff24;
+    box-shadow: 0 16px 60px #0005;
+    text-align: center;
+    transition: width .2s, background .2s;
+}
+
+.lyric-brand {
+    color: var(--demo);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+.words {
+    padding: 15px 0;
+    font-size: clamp(19px, 3.4vw, 34px);
+    font-weight: 720;
+    letter-spacing: -.04em;
+    color: #82778f;
+}
+
+.words span {
+    display: inline-block;
+    margin-right: .22em;
+    transition: color .18s, transform .18s;
+}
+
+.words span.lit {
+    color: var(--demo);
+    text-shadow: 0 0 18px var(--demo);
+}
+
+.words span.current {
+    transform: translateY(-3px);
+}
+
+.time {
+    font-size: 11px;
+    color: #b6a9c8;
+}
+
+.meter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 22px;
+    margin-top: 10px;
+}
+
+.meter i {
+    width: 3px;
+    height: 65%;
+    border-radius: 4px;
+    background: var(--demo);
+    transform: scaleY(.3);
+}
+
+.experience.playing .meter i {
+    animation: pulse .85s ease infinite alternate;
+    animation-delay: calc(var(--i) * -80ms);
+}
+
+@keyframes pulse {
+    to { transform: scaleY(1.3); }
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 8px;
+}
+
+.control-btn {
+    width: 44px;
+    height: 44px;
+    color: #191122;
+    background: var(--demo);
+    font-weight: 750;
+    border: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform .15s;
+}
+
+.control-btn:active { transform: scale(.9); }
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--demo);
+    cursor: pointer;
+}
+
+.customize {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 4px 8px 15px;
+}
+
+.setting {
+    background: #ffffff05;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.setting label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.swatch {
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #ffffff30;
+    margin: 3px;
+    transition: transform .2s;
+}
+
+.swatch:hover { transform: scale(1.16); }
+
+.swatch[aria-pressed="true"] {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.tile {
+    min-height: 230px;
+    padding: 30px;
+    position: relative;
+    transition: transform .25s,
+        border-color .25s;
+}
+
+.tile:hover {
+    transform: translateY(-5px);
+    border-color: #b49af560;
+}
+
+.tile.wide { grid-column: span 2; }
+
+.symbol {
+    font-size: 38px;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.tile p { font-size: 14px; }
+
+.word-art {
+    font-size: clamp(26px, 4.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.06em;
+    color: var(--lavender);
+    margin: 24px 0 12px;
+}
+
+.color-art {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.color-art i {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    transform: rotate(-8deg);
+}
+
+.compatibility {
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.compat-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.compat-item small {
+    color: var(--muted);
+    display: block;
+}
+
+.release {
+    text-align: center;
+    padding: 58px 30px;
+}
+
+.release h2 { margin-bottom: 14px; }
+
+.coming {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #b49af51a;
+    color: var(--lavender);
+    border: 1px solid #b49af530;
+    border-radius: 12px;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+    font-size: 12px;
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s, transform .7s;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 760px) {
+    .hero { padding: 75px 0 30px; }
+    section { padding: 48px 0; }
+    nav { padding: 12px 16px; }
+    .nav-links { gap: 12px; font-size: 11px; }
+    .bento { grid-template-columns: 1fr; }
+    .tile.wide { grid-column: auto; }
+    .customize { grid-template-columns: 1fr; }
+    .compatibility {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 10px;
+    }
+    .controls { gap: 10px; }
+    .orb { filter: blur(75px); }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .words span.current { transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<div class="container">
+
+<nav>
+    <a href="#" class="brand">FavLyric.</a>
+    <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#features">Features</a>
+        <a href="#release">Release</a>
+    </div>
+</nav>
+
+<main>
+
+<header class="hero">
+    <div class="eyebrow">Reimagine your music</div>
+
+    <h1>Beyond the<br>lyrics.</h1>
+
+    <p>
+        Your music deserves more than a play button.
+        Discover a new way to experience lyrics,
+        right on your Mac.
+    </p>
+
+    <a class="cta" href="#experience">
+        Explore the experience &darr;
+    </a>
+
+    <p class="meta">
+        Native macOS · Apple Silicon · Freeware
+    </p>
+</header>
+
+<section id="experience" class="reveal">
+    <div class="eyebrow">Made to be experienced</div>
+    <h2>Make every word yours.</h2>
+
+    <div class="experience glass" id="demo">
+
+        <div class="stage">
+            <div class="stage-light"></div>
+            <div class="stage-tag">INTERACTIVE PREVIEW</div>
+
+            <div class="lyric-bar" id="lyricBar">
+                <div class="lyric-brand">
+                    FAVLYRIC · LIVE LYRICS
+                </div>
+
+                <div id="words" class="words">
+                    Let the rhythm carry you.
+                </div>
+
+                <div class="time" id="time">
+                    00:00 / 00:16
+                </div>
+
+                <div class="meter"
+                     id="meter"
+                     aria-hidden="true"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+
+            <button id="play"
+                    class="control-btn"
+                    aria-label="Play demo">▶</button>
+
+            <input id="seek"
+                   type="range"
+                   min="0" max="16" step=".05"
+                   value="0"
+                   aria-label="Demo playback position">
+
+            <button id="reset"
+                    class="control-btn"
+                    aria-label="Reset demo">↺</button>
+
+        </div>
+
+        <div class="customize">
+
+            <div class="setting">
+                <label>Accent color</label>
+
+                <button class="swatch"
+                    style="background:#b49af5"
+                    data-color="#b49af5"
+                    aria-label="Violet Frost"
+                    aria-pressed="true"></button>
+
+                <button class="swatch"
+                    style="background:#8ecbff"
+                    data-color="#8ecbff"
+                    aria-label="Ice Blue"
+                    aria-pressed="false"></button>
+
+                <button class="swatch"
+                    style="background:#f4a7ca"
+                    data-color="#f4a7ca"
+                    aria-label="Rose Pink"
+                    aria-pressed="false"></button>
+
+                <button class="swatch"
+                    style="background:#f8f6ff"
+                    data-color="#f8f6ff"
+                    aria-label="Pearl White"
+                    aria-pressed="false"></button>
+            </div>
+
+            <div class="setting">
+                <label for="opacity">
+                    Glass opacity
+                    <span id="opacityValue">80%</span>
+                </label>
+
+                <input type="range"
+                       id="opacity"
+                       min="20" max="100" value="80">
+            </div>
+
+            <div class="setting">
+                <label for="width">
+                    Overlay width
+                    <span id="widthValue">85%</span>
+                </label>
+
+                <input type="range"
+                       id="width"
+                       min="55" max="96" value="85">
+            </div>
+
+        </div>
+    </div>
+
+    <p class="meta">
+        Silent interactive demonstration using original
+        sample text. Not connected to Spotify.
+        The preview illustrates the experience rather
+        than reproducing the exact application interface.
+    </p>
+</section>
+
+<section id="features" class="reveal">
+
+    <div class="eyebrow">Designed around you</div>
+    <h2>Not just another lyrics app.</h2>
+
+    <div class="bento">
+
+        <article class="glass tile wide">
+            <div class="eyebrow">01 · Word-level lyrics</div>
+            <div class="word-art">
+                Every word.<br>
+                Every moment.
+            </div>
+            <p>
+                Follow the lyrics in rhythm with
+                your music when word-level timing
+                is available.
+            </p>
+        </article>
+
+        <article class="glass tile">
+            <div class="eyebrow">02 · Appearance</div>
+            <h3>Violet Frost.</h3>
+
+            <div class="color-art" aria-hidden="true">
+                <i style="background:#b49af5"></i>
+                <i style="background:#d3bfff"></i>
+                <i style="background:#4d3d68"></i>
+            </div>
+
+            <p>A softer, more personal desktop.</p>
+        </article>
+
+        <article class="glass tile">
+            <div class="symbol">♫</div>
+            <h3>Live synchronization.</h3>
+            <p>
+                Lyrics alongside your
+                Spotify playback.
+            </p>
+        </article>
+
+        <article class="glass tile">
+            <div class="symbol">✧</div>
+            <h3>A little companion.</h3>
+            <p>
+                An animated desktop mascot
+                that responds to interaction.
+            </p>
+        </article>
+
+        <article class="glass tile">
+            <div class="symbol">⌘</div>
+            <h3>Native control.</h3>
+            <p>
+                Quick Settings, playback controls
+                and supported macOS Control Center integration.
+            </p>
+        </article>
+
+        <article class="glass tile wide">
+            <div class="eyebrow">Adaptive performance</div>
+            <h3>Built to stay out of your way.</h3>
+            <p>
+                Native rendering and adaptive animation.
+                Designed to complement your workspace,
+                not interrupt it.
+            </p>
+        </article>
+
+        <article class="glass tile">
+            <div class="eyebrow">Your desktop</div>
+            <h3>Your style.</h3>
+            <p>
+                Customize the appearance and position
+                of your lyrics overlay.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="reveal">
+
+    <div class="glass compatibility">
+
+        <div>
+            <div class="eyebrow">Compatibility</div>
+            <h2>Made for Mac.</h2>
+            <p>
+                Native architecture.
+                A familiar desktop experience.
+            </p>
+        </div>
+
+        <div>
+            <div class="compat-item">
+                <strong>Apple Silicon</strong>
+                <small>ARM64 architecture</small>
+            </div>
+
+            <div class="compat-item">
+                <strong>macOS 14+</strong>
+                <small>Declared host minimum</small>
+            </div>
+
+            <div class="compat-item">
+                <strong>macOS 26+</strong>
+                <small>Control Center extension minimum</small>
+            </div>
+
+            <div class="compat-item">
+                <strong>Spotify Desktop</strong>
+                <small>Required for playback integration</small>
+            </div>
+
+            <p class="meta">
+                Compatibility across additional Macs
+                and OS versions is under evaluation.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="release" class="reveal">
+
+    <div class="release glass">
+        <div class="eyebrow">The next chapter</div>
+        <h2>Music. Reimagined.</h2>
+
+        <p>
+            FavLyric v0.22.3 is currently
+            a private release candidate.
+        </p>
+
+        <span class="coming">Coming to macOS</span>
+
+        <p class="meta">
+            Public downloads are not yet available.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <a href="#" class="brand">FavLyric.</a>
+
+    <p>Beyond the lyrics.</p>
+
+    <p>
+        Created &amp; Designed by
+        Chelsio Julian Indrawan.
+    </p>
+
+    <p>
+        Independent application.
+        Not affiliated with Spotify, Apple or LRCLIB.
+    </p>
+
+    <p>Copyright 2026 Chelsio Julian Indrawan.</p>
+
+</footer>
+
+</div>
+
+<script>
+(() => {
+    const demo = document.getElementById("demo");
+    const bar = document.getElementById("lyricBar");
+    const words = document.getElementById("words");
+    const play = document.getElementById("play");
+    const seek = document.getElementById("seek");
+    const time = document.getElementById("time");
+    const meter = document.getElementById("meter");
+
+    const lyrics = [
+        "Let the rhythm carry you.",
+        "Find a feeling in every word.",
+        "Make the moment yours.",
+        "We go beyond the lyrics."
+    ];
+
+    let position = 0;
+    let playing = false;
+    let previousTime = 0;
+    let currentLine = -1;
+    let animation = 0;
+
+    for (let i = 0; i < 17; i++) {
+        const stick = document.createElement("i");
+        stick.style.setProperty("--i", i);
+        meter.appendChild(stick);
+    }
+
+    function render() {
+        const index = Math.min(
+            lyrics.length - 1,
+            Math.floor(position / 4)
+        );
+
+        if (index !== currentLine) {
+            currentLine = index;
+
+            const items = lyrics[index].split(" ")
+                .map(word => {
+                    const span =
+                        document.createElement("span");
+
+                    span.textContent = word;
+                    return span;
+                });
+
+            words.replaceChildren(...items);
+        }
+
+        const progress =
+            (position - index * 4) / 4
+            * words.children.length;
+
+        [...words.children].forEach((word, i) => {
+
+            word.classList.toggle(
+                "lit", i <= progress
+            );
+
+            word.classList.toggle(
+                "current",
+                i === Math.floor(progress)
+            );
+        });
+
+        seek.value = position;
+
+        time.textContent =
+            "00:" +
+            String(Math.floor(position))
+                .padStart(2, "0") +
+            " / 00:16";
+    }
+
+    function pause() {
+        playing = false;
+        cancelAnimationFrame(animation);
+
+        demo.classList.remove("playing");
+
+        play.textContent = "▶";
+        play.setAttribute("aria-label", "Play demo");
+    }
+
+    function tick(now) {
+        if (!playing) return;
+
+        position = Math.min(
+            16,
+            position + (now - previousTime) / 1000
+        );
+
+        previousTime = now;
+
+        render();
+
+        if (position >= 16) {
+            pause();
+            return;
+        }
+
+        animation = requestAnimationFrame(tick);
+    }
+
+    play.addEventListener("click", () => {
+        if (playing) {
+            pause();
+            return;
+        }
+
+        if (position >= 16) position = 0;
+
+        playing = true;
+        previousTime = performance.now();
+
+        demo.classList.add("playing");
+
+        play.textContent = "Ⅱ";
+        play.setAttribute("aria-label", "Pause demo");
+
+        animation = requestAnimationFrame(tick);
+    });
+
+    seek.addEventListener("input", () => {
+        position = Number(seek.value);
+        previousTime = performance.now();
+        render();
+    });
+
+    document.getElementById("reset")
+        .addEventListener("click", () => {
+            pause();
+            position = 0;
+            render();
+        });
+
+    document.querySelectorAll(".swatch")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+
+                demo.style.setProperty(
+                    "--demo", button.dataset.color
+                );
+
+                document.querySelectorAll(".swatch")
+                    .forEach(item => {
+                        item.setAttribute(
+                            "aria-pressed",
+                            String(item === button)
+                        );
+                    });
+            });
+        });
+
+    document.getElementById("opacity")
+        .addEventListener("input", event => {
+
+            const value = Number(event.target.value);
+
+            bar.style.background =
+                `rgba(20,15,29,${value / 100})`;
+
+            document.getElementById("opacityValue")
+                .textContent = value + "%";
+        });
+
+    document.getElementById("width")
+        .addEventListener("input", event => {
+
+            const value = event.target.value;
+
+            bar.style.width = value + "%";
+
+            document.getElementById("widthValue")
+                .textContent = value + "%";
+        });
+
+    document.addEventListener(
+        "visibilitychange", () => {
+            if (document.hidden) pause();
+        }
+    );
+
+    render();
+
+    const reducedMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if ("IntersectionObserver" in window
+        && !reducedMotion) {
+
+        document.documentElement.classList.add("js");
+
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: .06 }
+        );
+
+        document.querySelectorAll(".reveal")
+            .forEach(element => observer.observe(element));
+
+        const demoObserver = new IntersectionObserver(
+            entries => {
+                if (!entries[0].isIntersecting) pause();
+            }
+        );
+
+        demoObserver.observe(demo);
+    }
+})();
+</script>
+
+</body>
+</html>

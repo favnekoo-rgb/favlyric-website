@@ -2,6 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+(() => {
+    const url = new URL(window.location.href);
+    let changed = false;
+    for (const key of [...url.searchParams.keys()]) {
+        if (/^utm_/i.test(key)) {
+            url.searchParams.delete(key);
+            changed = true;
+        }
+    }
+    if (changed) {
+        history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
+})();
+</script>
 <meta name="viewport"
 content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100d17">

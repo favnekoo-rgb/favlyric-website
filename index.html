@@ -533,6 +533,23 @@ footer .brand-logo {width:42px;height:42px}
 @media(max-width:360px){nav{padding:10px;flex-wrap:wrap;gap:8px}.nav-links{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
 
+
+/* V17 website — compact desktop overlay preview */
+.hero-motion {position:relative;width:clamp(132px,17vw,184px);aspect-ratio:1;margin:0 auto 26px}
+.hero-motion .hero-logo,.hero-motion canvas {position:absolute;inset:0;width:100%;height:100%;margin:0;animation:none;border-radius:24%}
+.hero-motion canvas {display:block;box-shadow:0 15px 60px #9a65f32e}
+.hero-motion.ready .hero-logo,.mascot-preview.ready img {visibility:hidden}
+.hero-motion canvas[hidden],.mascot-preview canvas[hidden]{display:none}
+.lyric-bar {display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;padding:0 15px 0 4px;min-height:44px;border-radius:24px;text-align:left;max-width:850px}
+.lyric-bar .words {padding:8px 0;font-size:clamp(13px,2.2vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650;letter-spacing:-.025em}
+.lyric-bar .words span.current {transform:none}
+.lyric-bar .time {white-space:nowrap;font-variant-numeric:tabular-nums}
+.mascot-preview {position:relative;width:46px;height:44px;align-self:end;display:block;cursor:default}
+.mascot-preview img,.mascot-preview canvas {position:absolute;width:46px;height:46px;bottom:0;left:0;object-fit:contain}
+.mascot-preview img {padding:4px}
+.stage {align-items:flex-end;padding-bottom:42px}
+.stage-caption {position:absolute;top:50%;left:8%;right:8%;transform:translateY(-60%);text-align:center;pointer-events:none;color:#d3bfff88;font-size:clamp(17px,3vw,27px);letter-spacing:-.035em}
+@media(max-width:480px){.lyric-bar{grid-template-columns:34px minmax(0,1fr);gap:6px;padding:0 8px 0 2px;min-height:40px}.mascot-preview{width:34px;height:40px}.mascot-preview img,.mascot-preview canvas{width:34px;height:34px}.lyric-bar .time{grid-column:2;font-size:9px;margin-top:-9px;padding-bottom:4px}.lyric-bar .words{font-size:13px}.stage{padding-bottom:28px}}
 </style>
 <link rel="icon" type="image/png" href="Logo.png">
 <link rel="apple-touch-icon" href="Logo.png">
@@ -571,7 +588,10 @@ footer .brand-logo {width:42px;height:42px}
 <main>
 
 <header class="hero">
-    <img class="hero-logo" src="Logo.png" alt="FavLyric logo" width="152" height="152" decoding="async">
+    <div class="hero-motion" id="heroMotion">
+        <img class="hero-logo" src="Logo.png" alt="FavLyric logo" width="184" height="184" decoding="async">
+        <canvas id="heroCanvas" width="384" height="384" aria-label="Animated FavLyric logo" role="img" hidden></canvas>
+    </div>
     <div class="eyebrow">Reimagine your music</div>
 
     <h1>Beyond the<br>lyrics.</h1>
@@ -599,11 +619,13 @@ footer .brand-logo {width:42px;height:42px}
 
         <div class="stage">
             <div class="stage-light"></div>
-            <div class="stage-tag">INTERACTIVE PREVIEW</div>
+            <div class="stage-tag">INTERACTIVE PREVIEW · macOS</div>
+            <div class="stage-caption">Your music. Your workspace.</div>
 
             <div class="lyric-bar" id="lyricBar">
-                <div class="lyric-brand">
-                    FAVLYRIC · LIVE LYRICS
+                <div class="mascot-preview" id="mascotPreview" role="img" aria-label="FavLyric mascot">
+                    <img src="Logo.png" alt="" width="46" height="46">
+                    <canvas id="mascotCanvas" width="138" height="138" aria-hidden="true" hidden></canvas>
                 </div>
 
                 <div id="words" class="words">
@@ -614,9 +636,7 @@ footer .brand-logo {width:42px;height:42px}
                     00:00 / 00:16
                 </div>
 
-                <div class="meter"
-                     id="meter"
-                     aria-hidden="true"></div>
+                
             </div>
         </div>
 
@@ -696,8 +716,7 @@ footer .brand-logo {width:42px;height:42px}
     <p class="meta">
         Silent interactive demonstration using original
         sample text. Not connected to Spotify.
-        The preview illustrates the experience rather
-        than reproducing the exact application interface.
+        This compact overlay is a web interpretation of the desktop app, not the exact native interface.
     </p>
 </section>
 
@@ -901,7 +920,7 @@ footer .brand-logo {width:42px;height:42px}
     const play = document.getElementById("play");
     const seek = document.getElementById("seek");
     const time = document.getElementById("time");
-    const meter = document.getElementById("meter");
+
 
     const lyrics = [
         "Let the rhythm carry you.",
@@ -916,11 +935,7 @@ footer .brand-logo {width:42px;height:42px}
     let currentLine = -1;
     let animation = 0;
 
-    for (let i = 0; i < 17; i++) {
-        const stick = document.createElement("i");
-        stick.style.setProperty("--i", i);
-        meter.appendChild(stick);
-    }
+
 
     function render() {
         const index = Math.min(
@@ -950,7 +965,7 @@ footer .brand-logo {width:42px;height:42px}
         [...words.children].forEach((word, i) => {
 
             word.classList.toggle(
-                "lit", i <= progress
+                "lit", i < progress
             );
 
             word.classList.toggle(
@@ -1114,5 +1129,129 @@ footer .brand-logo {width:42px;height:42px}
 })();
 </script>
 
+
+<script>
+/* Optional original V17 artwork; the existing logo remains a safe fallback. */
+(() => {
+    const hero = document.getElementById("heroMotion");
+    const mascot = document.getElementById("mascotPreview");
+    const hc = document.getElementById("heroCanvas");
+    const mc = document.getElementById("mascotCanvas");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const base = "./assets/motion-v17/";
+    if (reduce.matches || !("IntersectionObserver" in window)) return;
+    let heroVisible = false, mascotVisible = false, hover = false;
+    let start = 0, waveStart = -Infinity, raf = 0, last = 0;
+    let ready = false, spec, rects, imgs = {};
+    const observe = new IntersectionObserver(entries => {
+        for (const e of entries) {
+            if (e.target === hero) heroVisible = e.isIntersecting;
+            else mascotVisible = e.isIntersecting;
+        }
+        schedule();
+    });
+    observe.observe(hero); observe.observe(mascot);
+    const sample = (keys,t) => {
+        if (t <= keys[0][0]) return keys[0].slice(1);
+        let lo=0, hi=keys.length-1;
+        if(t >= keys[hi][0]) return keys[hi].slice(1);
+        while (hi-lo>1) {
+            const mid=(hi+lo)>>1;
+            if(keys[mid][0]<=t) lo=mid; else hi=mid;
+        }
+        const a=keys[lo], b=keys[hi], u=(t-a[0])/(b[0]-a[0]);
+        return a.slice(1).map((v,i)=>v+(b[i+1]-v)*u);
+    };
+    const neutral=[0,0,1,1,0,1];
+    function paint(ctx, layer, v, name=layer.name) {
+        const [x,y,sx,sy,r,o]=v, image=imgs[name], rect=rects[name];
+        if(!image || !rect || o<.001 || Math.min(sx,sy)<.001) return;
+        ctx.save(); ctx.globalAlpha=o;
+        ctx.translate(layer.anchor[0]+x,layer.anchor[1]+y);
+        ctx.rotate(r*Math.PI/180); ctx.scale(sx,sy);
+        ctx.translate(-layer.anchor[0],-layer.anchor[1]);
+        ctx.drawImage(image,...rect); ctx.restore();
+    }
+    function pawName(layer,t) {
+        return layer.sequence && layer.phaseKeys
+            ? "Paw_"+String(Math.max(0,Math.min(30,Math.round(sample(layer.phaseKeys,t)[0])))).padStart(3,"0")
+            : layer.name;
+    }
+    function logo(t) {
+        const c=hc.getContext("2d");
+        c.setTransform(hc.width/1024,0,0,hc.height/1024,0,0);
+        c.clearRect(0,0,1024,1024);
+        for(const l of spec.layers) {
+            paint(c,l,sample(l.keys,t),pawName(l,t));
+        }
+        c.globalCompositeOperation="destination-in";
+        c.drawImage(imgs.Glass,...rects.Glass);
+        c.globalCompositeOperation="source-over";
+    }
+    const catLayers=["Headset","LeftEar","RightEar","CatHead","FaceBase","ClosedEyes","OpenEyes","LeftPaw","RightPawWrist","RightPaw"];
+    function cat(now) {
+        const c=mc.getContext("2d");
+        c.setTransform(1,0,0,1,0,0);
+        c.clearRect(0,0,mc.width,mc.height);
+        const scale=mc.width/900;
+        c.setTransform(scale,0,0,scale,-58*scale,mc.height-755*scale);
+        const age=(now-waveStart)/1000, waving=age>=0&&age<3.3;
+        const t=waving?4.9+age:8.2;
+        for(const name of catLayers){
+            const l=spec.layers.find(x=>x.name===name);
+            if(!l)continue;
+            if(name==="ClosedEyes"&&(hover||waving))continue;
+            if(name==="OpenEyes"&&!hover&&!waving)continue;
+            if(name==="RightPawWrist"&&!waving)continue;
+            const v=(name==="RightPaw"||name==="RightPawWrist")&&waving?sample(l.keys,t):neutral;
+            paint(c,l,v,name==="RightPaw"?(waving?pawName(l,t):"Paw_000"):name);
+        }
+    }
+    function tick(now){
+        raf=0;
+        if(document.hidden||reduce.matches||!ready)return;
+        if(now-last>=1000/30-1){
+            last=now;
+            if(heroVisible){
+                if(!start)start=now;
+                const elapsed=(now-start)/1000;
+                logo(elapsed<spec.introDuration?elapsed:spec.introDuration+(elapsed-spec.introDuration)%spec.loopDuration);
+            }
+            if(mascotVisible)cat(now);
+        }
+        schedule();
+    }
+    function schedule(){
+        if(ready&&!raf&&!document.hidden&&!reduce.matches&&(heroVisible||mascotVisible))
+            raf=requestAnimationFrame(tick);
+    }
+    mascot.addEventListener("pointerenter",()=>{hover=true;waveStart=performance.now();schedule()});
+    mascot.addEventListener("pointerleave",()=>{hover=false;schedule()});
+    document.addEventListener("visibilitychange",schedule);
+    reduce.addEventListener?.("change",()=>{
+        hero.classList.toggle("ready",ready&&!reduce.matches);
+        mascot.classList.toggle("ready",ready&&!reduce.matches);
+        hc.hidden=mc.hidden=reduce.matches||!ready;
+        schedule();
+    });
+    const json=async name=>{
+        const res=await fetch(base+name);
+        if(!res.ok)throw Error("Motion asset unavailable");
+        return res.json();
+    };
+    Promise.all([json("Motion.json"),json("AssetIndex.json")]).then(async ([motion,index])=>{
+        spec=motion;rects=index;
+        await Promise.all(Object.keys(index).map(name=>new Promise((resolve,reject)=>{
+            const im=new Image();im.onload=()=>{imgs[name]=im;resolve()};im.onerror=reject;
+            im.src=base+name+".png";
+        })));
+        if(reduce.matches)return;
+        logo(8.2);cat(performance.now());
+        ready=true;hc.hidden=mc.hidden=false;
+        hero.classList.add("ready");mascot.classList.add("ready");
+        schedule();
+    }).catch(()=>{/* Static logo stays visible if optional artwork is unavailable. */});
+})();
+</script>
 </body>
 </html>

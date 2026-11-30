@@ -514,6 +514,15 @@ footer {
 
     .words span.current { transform: none; }
 }
+
+.support-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.support-link { display:block; padding:24px; transition:transform .2s,border-color .2s; }
+.support-link:hover { transform:translateY(-4px); border-color:#b49af580; }
+.support-link strong { display:block; color:var(--lavender); font-size:18px; }
+.support-link p { margin:8px 0 0; font-size:14px; }
+.support-note { font-size:12px; }
+@media(max-width:760px) { .support-grid { grid-template-columns:1fr; } }
+
 </style>
 </head>
 
@@ -813,6 +822,26 @@ footer {
 
 </section>
 
+
+<section id="support" class="reveal">
+    <div class="eyebrow">FavLyric Support</div>
+    <h2>Let's make it better.</h2>
+    <p>Found a problem with the website or have an idea for FavLyric? Share your feedback.</p>
+    <div class="support-grid">
+        <a class="glass support-link" href="https://github.com/favnekoo-rgb/favlyric-website/issues/new?template=bug-report.md">
+            <strong>Report a Bug &rarr;</strong><p>Describe unexpected behavior.</p>
+        </a>
+        <a class="glass support-link" href="https://github.com/favnekoo-rgb/favlyric-website/issues/new?template=feature-request.md">
+            <strong>Feature Request &rarr;</strong><p>Suggest an improvement.</p>
+        </a>
+        <a class="glass support-link" href="https://github.com/favnekoo-rgb/favlyric-website/issues/new?template=general-feedback.md">
+            <strong>General Feedback &rarr;</strong><p>Share your experience or ask a question.</p>
+        </a>
+    </div>
+    <p class="support-note">Reports are public on GitHub and require a GitHub account. Do not include passwords, email addresses, private logs, personal information or security vulnerabilities. FavLyric is currently in private development; public downloads are not yet available.</p>
+    <p class="support-note"><a href="https://github.com/favnekoo-rgb/favlyric-website/issues">Browse existing reports &rarr;</a></p>
+</section>
+
 </main>
 
 <footer>
@@ -820,6 +849,7 @@ footer {
     <a href="#" class="brand">FavLyric.</a>
 
     <p>Beyond the lyrics.</p>
+    <p><a href="#support">Support &amp; Feedback &rarr;</a></p>
 
     <p>
         Created &amp; Designed by
